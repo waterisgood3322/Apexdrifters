@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1018">
+<title>APEX / AFTERDARK — Street Racing</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="world" aria-label="3D racing view"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<div id="app">
+ <header id="topbar">
+  <button class="brand" aria-label="Apex Afterdark home" data-action="home"><span class="mark">A<span>/</span></span><span>APEX<span class="brand-divider">/</span>AFTERDARK<small>STREET CIRCUIT SERIES</small></span></button>
+  <div class="top-right"><span id="balance" class="balance"></span><button class="utility" id="sound" data-action="sound" aria-label="Toggle engine audio" aria-pressed="false" title="Engine audio">♪ <span>AUDIO</span></button><button class="utility" id="full" data-action="full" title="Toggle fullscreen (F)" aria-label="Toggle fullscreen" aria-pressed="false">⛶ <span>FULLSCREEN</span></button></div>
+ </header>
+ <main>
+  <section class="screen home" id="home" aria-labelledby="headline">
+   <div class="hero">
+    <div class="eyebrow"><span class="pip"></span> MIDNIGHT CIRCUIT <span class="divider"></span> SEASON 01</div>
+    <h1 id="headline">APEX<span class="slash">/</span><br><em>AFTERDARK</em></h1>
+    <p class="lede">Race for a place on the crew, build your car, or settle it on the grid with friends.</p>
+    <nav class="mode-list" aria-label="Game modes">
+     <button class="mode main-mode" data-action="story"><small>01</small><span><b>STORY MODE</b><em>Six races. One crew to beat.</em></span><i>↗</i></button>
+     <button class="mode" data-action="online"><small>02</small><span><b>MULTIPLAYER</b><em>Create a room or join friends from an invite.</em></span><i>↗</i></button>
+     <button class="mode" data-action="garage"><small>03</small><span><b>GARAGE</b><em>Choose your car, change the look, tune the setup.</em></span><i>↗</i></button>
+     <button class="mode" data-action="quick"><small>04</small><span><b>QUICK RACE</b><em>Race or practice on all 12 circuits.</em></span><i>↗</i></button>
+    </nav>
+   </div>
+   <div class="hero-label"><span>CINEMA GARAGE · CURRENT BUILD</span><b id="hero-car">KESTREL R</b><span id="hero-spec">RWD / STREET SPEC</span></div>
+  </section>
+  <section class="screen side-screen" id="story" hidden></section>
+  <section class="screen side-screen" id="quick" hidden></section>
+  <section class="screen side-screen" id="garage" hidden></section>
+  <section class="screen side-screen" id="online" hidden></section>
+  <section id="race" class="screen" aria-label="Race dashboard" hidden>
+   <div class="race-top"><div class="event"><div class="eyebrow" id="race-mode"></div><strong id="race-title"></strong><span id="race-track"></span></div><div class="race-utils"><button class="utility" data-action="camera" title="Change camera (C)">VIEW <b id="cam-label">01</b></button><button class="utility" data-action="full" title="Toggle fullscreen (F)" aria-label="Toggle fullscreen">⛶</button><button class="utility" data-action="pause" title="Race menu (Escape)" aria-label="Race menu">☰</button></div></div>
+   <div class="race-stats"><div><small>POSITION</small><b id="position">1<span>/8</span></b></div><div><small>LAP</small><b id="laps">1<span>/3</span></b></div><div><small>RACE TIME</small><b id="race-time">0:00.000</b></div></div>
+   <div id="count" aria-live="polite"></div><div id="warning" role="status" hidden></div>
+   <aside id="drift-meter" class="drift-meter" aria-label="Drift score" hidden>
+    <div class="drift-head"><span id="drift-state">DRIFT PRACTICE</span><span id="drift-angle">0°</span></div>
+    <div class="drift-main"><strong id="drift-points">0</strong><b id="drift-multi">×1</b></div>
+    <div class="drift-bar" aria-hidden="true"><span id="drift-link"></span></div><div id="drift-bank">0 PTS BANKED</div>
+   </aside>
+   <div class="map-box"><canvas id="minimap" width="190" height="150" aria-label="Track map"></canvas><div id="map-label"></div></div>
+   <div id="telemetry"><div class="rev-label"><b id="rpm">1,050</b> RPM</div><div class="rev"><span id="revfill"></span></div><div class="speedrow"><strong id="speed">000</strong><div><span>KM/H</span><b id="gear">1</b></div></div><div class="drive-label"><span id="transmission">AUTO</span><span id="surface">ASPHALT</span></div></div>
+   <div class="race-hint" id="race-hint">WASD / ARROWS · DRIVE　 TAP SPACE · DRIFT ENTRY　 C · CAMERA　 R · RECOVER</div>
+   <div class="touch" aria-label="Touch driving controls"><div><button data-key="ArrowLeft" aria-label="Steer left">◀</button><button data-key="ArrowRight" aria-label="Steer right">▶</button></div><div><button data-key="KeyQ" aria-label="Shift down">−</button><button data-key="KeyE" aria-label="Shift up">+</button><button data-key="Space" aria-label="Handbrake">HB</button><button data-key="ArrowDown" aria-label="Brake or reverse">BRK</button><button data-key="ArrowUp" aria-label="Throttle">GO</button></div></div>
+  </section>
+ </main>
+ <footer id="footer"><span>APEX / AFTERDARK <i>●</i> CINEMA GARAGE UPDATE</span><button class="text-button" data-action="help">CONTROLS &amp; DRIVING GUIDE <b>↗</b></button></footer>
+</div>
+<div id="modal" hidden><section role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1" id="dialog"></section></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>This 3D game requires JavaScript.</noscript>
+<script type="module" src="/app.mjs"></script>
+</body>
+</html>
